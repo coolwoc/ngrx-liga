@@ -7,7 +7,7 @@ import { CommonModule } from "@angular/common";
 import { MatDialogModule } from "@angular/material/dialog";
 import { ItemsListComponent } from "./items-list.component";
 import { NgDialogItemComponent } from "./ng-dialog-item/ng-dialog-item.component";
-import { CurrencyPipe } from '../../_pipes/currency.pipe';
+import { CurrencyPipe } from '../../pipes/currency.pipe';
 
 @NgModule({
   declarations: [ItemsListComponent, NgDialogItemComponent, CurrencyPipe],

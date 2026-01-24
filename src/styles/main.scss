@@ -1,14 +1,10 @@
-@import 'reset';
-
-@import 'colors';
-@import 'fonts';
-
-@import 'base';
-@import 'layout';
-
-@import 'notification';
-
-@import './mixin/mixinBreakpoints';
+@use 'reset';
+@use 'colors' as *;
+@use 'fonts' as *;
+@use 'base';
+@use 'layout';
+@use 'notification';
+@use './mixin/mixinBreakpoints' as *;
 
 html,
 body {

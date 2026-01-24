@@ -1,4 +1,4 @@
 /* You can add global styles to this file, and also import other style files */
-@import '@angular/material/prebuilt-themes/indigo-pink.css';
+@use './styles/main.scss';
 
-@import './styles/main.scss';
+@import '@angular/material/prebuilt-themes/indigo-pink.css';

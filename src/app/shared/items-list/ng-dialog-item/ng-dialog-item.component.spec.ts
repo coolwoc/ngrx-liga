@@ -1,10 +1,5 @@
-
-import { async, ComponentFixture, TestBed } from "@angular/core/testing";
-import {
-  MatDialogModule,
-  MAT_DIALOG_DATA,
-} from "@angular/material/dialog";
-import { CurrencyPipe } from '../../../_pipes/currency.pipe';
+import { waitForAsync, ComponentFixture, TestBed } from "@angular/core/testing";
+import { MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { NgDialogItemComponent } from "./ng-dialog-item.component";
 
 describe("NgDialogItemComponent", () => {
@@ -15,28 +10,27 @@ describe("NgDialogItemComponent", () => {
     avg: 1,
     clause: 1,
     fav: 1,
-    id_competition: 1,
-    id_comunio: 1,
-    id_team: 1,
-    id_uc: 1,
-    last_modified: "lastModified",
-    match_info: {},
+    idCompetition: 1,
+    idComunio: 1,
+    idTeam: 1,
+    idUc: 1,
+    lastModified: "lastModified",
+    matchInfo: {},
     name: "name",
     picture: "picture",
     points: 1,
     position: 1,
-    prev_value: 1,
+    prevValue: 1,
     shield: 1,
     status: "status",
     streak: {},
-    ts_pic: 1,
+    tsPic: 1,
     value: 1,
   };
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [NgDialogItemComponent, CurrencyPipe],
-      imports: [MatDialogModule],
+      imports: [NgDialogItemComponent],
       providers: [{ provide: MAT_DIALOG_DATA, useValue: PlayersDataStub }],
     }).compileComponents();
   }));

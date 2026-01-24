@@ -1,0 +1,35 @@
+{
+  "cSpell.words": [
+    "Alavés",
+    "comunio",
+    "gameweek",
+    "ngrx",
+    "devtools",
+    "tslib",
+    "esbuild",
+    "eslint",
+    "idcompetition",
+    "idcomunio",
+    "idteam",
+    "iduc",
+    "lastmodified",
+    "matchinfo",
+    "prevvalue",
+    "tspic"
+  ],
+  "cSpell.language": "en,en-GB",
+  "cSpell.enabledFileTypes": {
+    "typescript": true,
+    "javascript": true,
+    "markdown": true
+  },
+  "cSpell.ignorePaths": [
+    "node_modules",
+    ".git",
+    "dist",
+    "coverage",
+    ".angular"
+  ],
+  "cSpell.allowCompoundWords": true,
+  "cSpell.diagnosticLevel": "Hint"
+}

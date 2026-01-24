@@ -1,5 +1,5 @@
-@import '../../../styles/fonts';
-@import '../../../styles/colors';
+@use '../../../styles/fonts' as *;
+@use '../../../styles/colors' as *;
 
 .app-page-header {
   margin: 0 20px;

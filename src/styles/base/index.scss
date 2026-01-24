@@ -1,4 +1,4 @@
-@import 'a';
-@import 'button';
-@import 'input';
-@import 'typography';
+@forward 'a';
+@forward 'button';
+@forward 'input';
+@forward 'typography';

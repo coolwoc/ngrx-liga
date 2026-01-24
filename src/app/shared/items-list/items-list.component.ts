@@ -1,13 +1,15 @@
 import {
   Component,
-  OnInit,
   ChangeDetectionStrategy,
   Input,
   Output,
+  EventEmitter,
+  inject,
 } from "@angular/core";
-import { EventEmitter } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
-import { Team } from "../../liga-clubs/_interfaces/Team";
+import { NgClass } from "@angular/common";
+import { MatDialog, MatDialogModule } from "@angular/material/dialog";
+import { MatListModule } from "@angular/material/list";
+import { Team } from "../../liga-clubs/interfaces/Team";
 import { NgDialogItemComponent } from "./ng-dialog-item/ng-dialog-item.component";
 
 @Component({
@@ -15,23 +17,23 @@ import { NgDialogItemComponent } from "./ng-dialog-item/ng-dialog-item.component
   templateUrl: "./items-list.component.html",
   styleUrls: ["./items-list.component.scss"],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [NgClass, MatDialogModule, MatListModule]
 })
-export class ItemsListComponent implements OnInit {
+export class ItemsListComponent {
+  private readonly matDialog = inject(MatDialog);
+
   @Input() data!: any[];
   @Input() messageError!: string;
-  @Input() isLoading: boolean;
-  @Input() title: string;
+  @Input() isLoading!: boolean;
+  @Input() title!: string;
   @Output() selectedItem: EventEmitter<Team> = new EventEmitter<Team>();
-
-  constructor(private matDialog: MatDialog) {}
-
-  ngOnInit() {}
 
   itemSelected(item: any) {
     this.selectedItem.emit(item);
   }
 
-  openDialog(item) {
+  openDialog(item: any) {
     this.matDialog.open(NgDialogItemComponent, {
       width      : '100%',
       maxWidth   : '250px',

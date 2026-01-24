@@ -1,35 +1,33 @@
-import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { Component, ChangeDetectionStrategy, inject } from "@angular/core";
+import { AsyncPipe } from "@angular/common";
 import { Store } from "@ngrx/store";
 import { Observable } from "rxjs";
-import { clubActions } from "../_store/liga-clubs.action-types";
-import { LigaClubsFacade } from "../_store/liga-clubs.facade";
-import { Team } from "../_interfaces/Team";
+import { clubActions } from "../store/liga-clubs.action-types";
+import { LigaClubsFacade } from "../store/liga-clubs.facade";
+import { Team } from "../interfaces/Team";
+import { ItemsListComponent } from "../../shared/items-list/items-list.component";
 
 @Component({
   selector: "app-teams",
   templateUrl: "./teams.component.html",
   styleUrls: ["./teams.component.scss"],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [AsyncPipe, ItemsListComponent]
 })
-export class TeamsComponent implements OnInit {
-  teams$: Observable<Team[]>;
-  isLoading$: Observable<boolean>;
-  messageError$: Observable<string>;
-  selectedTeamPlayers$: Observable<any[]>;
-  messageErrorPlayers$: Observable<string>;
-  teamHeader: string;
-  playersHeader: string;
+export class TeamsComponent {
+  readonly store = inject(Store);
+  private readonly ligaClubsFacade = inject(LigaClubsFacade);
 
-  constructor(public store: Store, private ligaClubsFacade: LigaClubsFacade) {}
+  readonly teamHeader = 'Liga Teams';
+  readonly playersHeader = 'Players by Team';
+  readonly teams$: Observable<Team[]> = this.ligaClubsFacade.teams$;
+  readonly isLoading$: Observable<boolean> = this.ligaClubsFacade.isLoading$;
+  readonly messageError$: Observable<string> = this.ligaClubsFacade.messageError$;
+  readonly selectedTeamPlayers$: Observable<any[]> = this.ligaClubsFacade.selectedTeamPlayers;
+  readonly messageErrorPlayers$: Observable<string> = this.ligaClubsFacade.messageErrorPlayers$;
 
-  ngOnInit() {
-    this.teamHeader = 'Liga Teams';
-    this.playersHeader = 'Players by Team'
-    this.teams$ = this.ligaClubsFacade.teams$;
-    this.isLoading$ = this.ligaClubsFacade.isLoading$;
-    this.messageError$ = this.ligaClubsFacade.messageError$;
-    this.selectedTeamPlayers$ = this.ligaClubsFacade.selectedTeamPlayers;
-    this.messageErrorPlayers$ = this.ligaClubsFacade.messageErrorPlayers$;
+  constructor() {
     this.ligaClubsFacade.loadLigaClubsData();
   }
 

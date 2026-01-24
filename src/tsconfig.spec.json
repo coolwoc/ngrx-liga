@@ -2,16 +2,15 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "outDir": "../out-tsc/spec",
-    "baseUrl": "./",
-    "module": "commonjs",
     "types": [
-      "jasmine",
+      "jest",
       "node"
-    ]
+    ],
+    "esModuleInterop": true,
+    "emitDecoratorMetadata": true
   },
   "files": [
-    "test.ts",
-    "polyfills.ts"
+    "../setup-jest.ts"
   ],
   "include": [
     "**/*.spec.ts",

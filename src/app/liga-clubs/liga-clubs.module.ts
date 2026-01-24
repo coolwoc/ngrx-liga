@@ -3,10 +3,10 @@ import { CommonModule } from '@angular/common';
 import { StoreModule } from '@ngrx/store';
 import { EffectsModule } from '@ngrx/effects';
 import { LigaClubsRoutingModule } from './liga-clubs-routing.module';
-import * as fromLigaClubs from './_store/liga-clubs.reducer';
-import { LigaClubsEffects } from './_store/liga-clubs.effects';
-import { LigaClubsFacade } from './_store/liga-clubs.facade';
-import { TeamsService } from './_service/teams.service';
+import * as fromLigaClubs from './store/liga-clubs.reducer';
+import { LigaClubsEffects } from './store/liga-clubs.effects';
+import { LigaClubsFacade } from './store/liga-clubs.facade';
+import { TeamsService } from './services/teams.service';
 
 @NgModule({
   declarations: [],

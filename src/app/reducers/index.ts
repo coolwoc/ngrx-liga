@@ -1,6 +1,6 @@
 import { ActionReducerMap, createFeatureSelector, createSelector, MetaReducer } from '@ngrx/store';
 import { environment } from '../../environments/environment';
-import * as fromTeams from '../liga-clubs/_store/liga-clubs.reducer';
+import * as fromTeams from '../liga-clubs/store/liga-clubs.reducer';
 
 
 export interface AppState {

@@ -1,0 +1,60 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "words": [
+    "Alavés",
+    "comunio",
+    "gameweek",
+    "ngrx",
+    "devtools",
+    "tslib",
+    "esbuild",
+    "eslint",
+    "idcompetition",
+    "idcomunio",
+    "idteam",
+    "iduc",
+    "lastmodified",
+    "matchinfo",
+    "prevvalue",
+    "tspic",
+    "camelcase",
+    "snakecase"
+  ],
+  "ignoreWords": [],
+  "ignorePaths": [
+    "node_modules",
+    ".git",
+    "dist",
+    "coverage",
+    ".angular",
+    "package-lock.json",
+    "*.min.js",
+    "*.map"
+  ],
+  "ignoreRegExpList": [],
+  "allowCompoundWords": true,
+  "dictionaries": [
+    "typescript",
+    "node",
+    "npm",
+    "html",
+    "css",
+    "scss"
+  ],
+  "dictionaryDefinitions": [
+    {
+      "name": "project-words",
+      "path": "./project-words.txt",
+      "description": "Project-specific words"
+    }
+  ],
+  "languageSettings": [
+    {
+      "languageId": "typescript,javascript",
+      "ignoreRegExpList": [
+        "/\\b[a-z]+_[a-z]+\\b/i"
+      ]
+    }
+  ]
+}
