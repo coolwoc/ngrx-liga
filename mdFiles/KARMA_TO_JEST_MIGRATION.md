@@ -416,17 +416,17 @@ Check `jest.config.js` has proper `collectCoverageFrom` paths.
 
 ## Migration Checklist
 
-✅ Removed Karma & Jasmine dependencies
-✅ Installed Jest & jest-preset-angular
-✅ Created `jest.config.js`
-✅ Created `setup-jest.ts`
-✅ Updated `tsconfig.spec.json`
-✅ Removed Karma configuration from `angular.json`
-✅ Updated package.json scripts
-✅ Converted test imports (`async` → `waitForAsync`)
-✅ Converted spy syntax (Jasmine → Jest)
-✅ All tests passing
-✅ Coverage reports working
+- ✅ Removed Karma & Jasmine dependencies
+- ✅ Installed Jest & jest-preset-angular
+- ✅ Created `jest.config.js`
+- ✅ Created `setup-jest.ts`
+- ✅ Updated `tsconfig.spec.json`
+- ✅ Removed Karma configuration from `angular.json`
+- ✅ Updated package.json scripts
+- ✅ Converted test imports (`async` → `waitForAsync`)
+- ✅ Converted spy syntax (Jasmine → Jest)
+- ✅ All tests passing
+- ✅ Coverage reports working
 
 ---
 
